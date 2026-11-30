@@ -7,6 +7,7 @@ import { resolve } from "path";
 config({ path: resolve(__dirname, "../.env.local") });
 
 import Anthropic from "@anthropic-ai/sdk";
+import { CLAUDE_MODEL } from "../lib/model";
 
 const client = new Anthropic();
 
@@ -47,9 +48,9 @@ async function main() {
 
   console.log("Asking Claude (no listing context, just photos)...\n");
   const response = await client.messages.create({
-    model: "claude-sonnet-4-6",
-    max_tokens: 1500,
-    temperature: 0,
+    model: CLAUDE_MODEL,
+    max_tokens: 2000,
+    thinking: { type: "between_tools" },
     messages: [{ role: "user", content }],
   });
 

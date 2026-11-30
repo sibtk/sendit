@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { CLAUDE_MODEL } from "@/lib/model";
 
 const client = new Anthropic();
 
@@ -27,9 +28,9 @@ ${analysisContext ? `\nAnalysis context: ${analysisContext}` : ""}
 Question: ${question}`;
 
     const response = await client.messages.create({
-      model: "claude-sonnet-4-5-20250929",
-      max_tokens: 300,
-      temperature: 0,
+      model: CLAUDE_MODEL,
+      max_tokens: 600,
+      thinking: { type: "between_tools" },
       system: systemPrompt,
       messages: [{ role: "user", content: userPrompt }],
     });

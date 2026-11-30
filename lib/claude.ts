@@ -9,6 +9,7 @@ import {
   VinDecode,
 } from "./types";
 import { buildSystemPrompt, buildUserPrompt } from "./prompt";
+import { CLAUDE_MODEL } from "./model";
 
 const client = new Anthropic();
 
@@ -148,7 +149,7 @@ export async function analyzeVehicle(params: {
   });
 
   // Build message content with labeled photos
-  const content: Anthropic.MessageCreateParams["messages"][0]["content"] = [];
+  const content: Anthropic.Messages.ContentBlockParam[] = [];
 
   // Select photos by label — gets all 4 corners + damage photo
   const t0 = Date.now();
@@ -205,9 +206,9 @@ CRITICAL: Check the REAR of the car carefully. Missing rear bumpers, tail light 
 
   const tClaude = Date.now();
   const response = await client.messages.create({
-    model: "claude-sonnet-4-5-20250929",
+    model: CLAUDE_MODEL,
     max_tokens: 8192,
-    temperature: 0,
+    thinking: { type: "between_tools" },
     system: [
       {
         type: "text",

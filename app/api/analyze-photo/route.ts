@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { CLAUDE_MODEL } from "@/lib/model";
 
 const client = new Anthropic();
 
@@ -29,9 +30,9 @@ export async function POST(request: NextRequest) {
     else if (contentType.includes("webp")) mediaType = "image/webp";
 
     const response = await client.messages.create({
-      model: "claude-sonnet-4-5-20250929",
-      max_tokens: 500,
-      temperature: 0,
+      model: CLAUDE_MODEL,
+      max_tokens: 800,
+      thinking: { type: "between_tools" },
       messages: [{
         role: "user",
         content: [
